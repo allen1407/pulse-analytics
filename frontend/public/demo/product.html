@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopSphere — Product</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="pulse-note">
+    🧪 This store is instrumented with the <strong>Pulse Analytics</strong> tracking SDK for demo purposes.
+    <a href="/">View the live dashboard →</a>
+  </div>
+
+  <nav class="shop-nav">
+    <div class="shop-nav__inner">
+      <a class="shop-logo" href="/demo/">Shop<span>Sphere</span></a>
+      <div class="shop-links">
+        <a href="index.html#categories">Shop</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="index.html#products">New Arrivals</a>
+      </div>
+      <div class="shop-nav__actions">
+        <button class="cart-btn">🛒 Cart<span class="cart-badge" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <a href="index.html" style="color:var(--shop-muted); font-size:13px;">&larr; Back to all products</a>
+      <div id="product-root" style="display:flex; gap:40px; margin-top:24px; align-items:flex-start;">
+        <div class="product-image" id="p-emoji" style="width:280px; height:280px; border-radius:20px; font-size:96px; flex-shrink:0;">🎧</div>
+        <div style="flex:1;">
+          <h1 id="p-name" style="font-size:28px; margin:0 0 8px;">Product</h1>
+          <div class="product-price" id="p-price" style="font-size:22px; margin-bottom:16px;">$0.00</div>
+          <p class="product-desc" id="p-desc" style="font-size:15px; margin-bottom:24px;"></p>
+          <div style="display:flex; gap:12px;">
+            <button class="btn-add" id="add-btn" style="padding:12px 24px; font-size:14px;">Add to Cart</button>
+            <button class="btn-view" style="padding:12px 24px; font-size:14px;">Add to Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="shop-footer">
+    <div class="footer-bottom">© 2026 ShopSphere. Demo storefront for Pulse Analytics.</div>
+  </footer>
+
+  <script>
+    var PRODUCTS = {
+      '1': { emoji: '🎧', name: 'Aero Wireless Headphones', price: '$129.00', desc: '40-hour battery, active noise cancellation, memory-foam ear cups. Includes a hard-shell travel case and USB-C fast charging cable.' },
+      '2': { emoji: '⌚', name: 'Pulse Fitness Watch', price: '$179.00', desc: 'Heart-rate tracking, 10-day battery, water resistant to 50m. Syncs with all major fitness apps over Bluetooth.' },
+      '3': { emoji: '🕯️', name: 'Ember Soy Candle', price: '$28.00', desc: 'Hand-poured, 45-hour burn time, cedarwood & sea salt scent, housed in a reusable amber glass jar.' },
+      '4': { emoji: '🎒', name: 'Transit Daypack', price: '$89.00', desc: 'Water-resistant canvas, padded 15" laptop sleeve, 22L capacity, hidden anti-theft back pocket.' },
+      '5': { emoji: '☕', name: 'Pour-Over Coffee Set', price: '$54.00', desc: 'Borosilicate glass carafe with a reusable stainless filter and a walnut wood collar.' },
+      '6': { emoji: '🧴', name: 'Daily Face Moisturizer', price: '$32.00', desc: 'Lightweight, fragrance-free, SPF 30, dermatologist tested for all skin types.' },
+    };
+
+    var id = new URLSearchParams(window.location.search).get('id') || '1';
+    var product = PRODUCTS[id] || PRODUCTS['1'];
+
+    document.getElementById('p-emoji').textContent = product.emoji;
+    document.getElementById('p-name').textContent = product.name;
+    document.getElementById('p-price').textContent = product.price;
+    document.getElementById('p-desc').textContent = product.desc;
+  </script>
+  <script src="app.js"></script>
+  <script src="/tracker.js" data-api-url="/api/events" data-debug="false"></script>
+</body>
+</html>

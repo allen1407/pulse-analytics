@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopSphere — Everyday essentials, thoughtfully made</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="pulse-note">
+    🧪 This store is instrumented with the <strong>Pulse Analytics</strong> tracking SDK for demo purposes.
+    <a href="/">View the live dashboard →</a>
+  </div>
+
+  <nav class="shop-nav">
+    <div class="shop-nav__inner">
+      <a class="shop-logo" href="/demo/">Shop<span>Sphere</span></a>
+      <div class="shop-links">
+        <a href="#categories">Shop</a>
+        <a href="#deals">Deals</a>
+        <a href="#products">New Arrivals</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="shop-nav__actions">
+        <button class="cart-btn">🛒 Cart<span class="cart-badge" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Everyday essentials,<br />thoughtfully made.</h1>
+    <p>Minimal design, honest pricing, and products that actually last. Free shipping over $50.</p>
+    <button class="btn-primary">Shop the Collection</button>
+  </header>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <h2>Shop by Category</h2>
+      <p class="subtitle">Find exactly what you're looking for.</p>
+      <div class="category-grid">
+        <div class="category-card"><span class="emoji">🎧</span><span class="name">Audio</span></div>
+        <div class="category-card"><span class="emoji">⌚</span><span class="name">Wearables</span></div>
+        <div class="category-card"><span class="emoji">🏠</span><span class="name">Home</span></div>
+        <div class="category-card"><span class="emoji">🎒</span><span class="name">Accessories</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="container">
+      <h2>New Arrivals</h2>
+      <p class="subtitle">Handpicked products our customers love.</p>
+      <div class="product-grid">
+
+        <div class="product-card">
+          <div class="product-image">🎧</div>
+          <div class="product-body">
+            <div class="product-name">Aero Wireless Headphones</div>
+            <div class="product-price">$129.00</div>
+            <div class="product-desc">40-hour battery, active noise cancellation, memory-foam ear cups.</div>
+            <div style="display:flex; gap:8px;">
+              <a class="btn-view" href="product.html?id=1">View details</a>
+              <button class="btn-add">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">⌚</div>
+          <div class="product-body">
+            <div class="product-name">Pulse Fitness Watch</div>
+            <div class="product-price">$179.00</div>
+            <div class="product-desc">Heart-rate tracking, 10-day battery, water resistant to 50m.</div>
+            <div style="display:flex; gap:8px;">
+              <a class="btn-view" href="product.html?id=2">View details</a>
+              <button class="btn-add">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🕯️</div>
+          <div class="product-body">
+            <div class="product-name">Ember Soy Candle</div>
+            <div class="product-price">$28.00</div>
+            <div class="product-desc">Hand-poured, 45-hour burn time, cedarwood & sea salt scent.</div>
+            <div style="display:flex; gap:8px;">
+              <a class="btn-view" href="product.html?id=3">View details</a>
+              <button class="btn-add">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🎒</div>
+          <div class="product-body">
+            <div class="product-name">Transit Daypack</div>
+            <div class="product-price">$89.00</div>
+            <div class="product-desc">Water-resistant canvas, padded laptop sleeve, 22L capacity.</div>
+            <div style="display:flex; gap:8px;">
+              <a class="btn-view" href="product.html?id=4">View details</a>
+              <button class="btn-add">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">☕</div>
+          <div class="product-body">
+            <div class="product-name">Pour-Over Coffee Set</div>
+            <div class="product-price">$54.00</div>
+            <div class="product-desc">Borosilicate glass carafe with a reusable stainless filter.</div>
+            <div style="display:flex; gap:8px;">
+              <a class="btn-view" href="product.html?id=5">View details</a>
+              <button class="btn-add">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🧴</div>
+          <div class="product-body">
+            <div class="product-name">Daily Face Moisturizer</div>
+            <div class="product-price">$32.00</div>
+            <div class="product-desc">Lightweight, fragrance-free, SPF 30, dermatologist tested.</div>
+            <div style="display:flex; gap:8px;">
+              <a class="btn-view" href="product.html?id=6">View details</a>
+              <button class="btn-add">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="deals" style="background:#fff7ed;">
+    <div class="container" style="text-align:center;">
+      <h2>Winter Sale — Up to 30% off</h2>
+      <p class="subtitle">Limited-time deals on best-selling essentials.</p>
+      <button class="btn-primary">Browse Deals</button>
+    </div>
+  </section>
+
+  <footer class="shop-footer" id="about">
+    <div class="footer-grid">
+      <div>
+        <h4>ShopSphere</h4>
+        <a href="#">About us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#categories">Categories</a>
+        <a href="#products">New arrivals</a>
+        <a href="#deals">Deals</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ShopSphere. Demo storefront for Pulse Analytics.</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="/tracker.js" data-api-url="/api/events" data-debug="false"></script>
+</body>
+</html>
