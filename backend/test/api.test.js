@@ -47,6 +47,20 @@ describe('POST /api/events', () => {
     expect(res.status).toBe(400);
   });
 
+  it('rejects a session_id with unsafe characters', async () => {
+    const res = await request(app)
+      .post('/api/events')
+      .send({ session_id: '../evil', event_type: 'page_view', page_url: 'https://a.test' });
+    expect(res.status).toBe(400);
+  });
+
+  it('rejects a non-http(s) page_url', async () => {
+    const res = await request(app)
+      .post('/api/events')
+      .send({ session_id: 'session-ddd', event_type: 'page_view', page_url: 'javascript:alert(1)' });
+    expect(res.status).toBe(400);
+  });
+
   it('accepts a valid page_view event', async () => {
     const res = await request(app).post('/api/events').send({
       session_id: 'session-ccc',
@@ -119,6 +133,11 @@ describe('GET /api/pages', () => {
 describe('GET /api/heatmap', () => {
   it('requires page_url', async () => {
     const res = await request(app).get('/api/heatmap');
+    expect(res.status).toBe(400);
+  });
+
+  it('ignores a NoSQL-operator-injection payload instead of matching every page', async () => {
+    const res = await request(app).get('/api/heatmap?page_url[$ne]=null');
     expect(res.status).toBe(400);
   });
 

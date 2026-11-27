@@ -1,10 +1,10 @@
 const Event = require('../models/Event');
-const { parsePagination } = require('../utils/validate');
+const { parsePagination, asString } = require('../utils/validate');
 const { ApiError } = require('../middleware/errorHandler');
 
 async function listSessions(req, res) {
   const { page, limit, skip } = parsePagination(req.query, 20, 100);
-  const search = (req.query.search || '').trim();
+  const search = (asString(req.query.search) || '').trim();
 
   const match = search ? { session_id: { $regex: search.replace(/[^a-zA-Z0-9-]/g, ''), $options: 'i' } } : {};
 

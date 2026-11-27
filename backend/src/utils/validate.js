@@ -2,6 +2,21 @@ const { ApiError } = require('../middleware/errorHandler');
 
 const ALLOWED_EVENT_TYPES = ['page_view', 'click'];
 const MAX_TEXT_LEN = 200;
+// Restricted to a safe, URL-path-free charset: prevents a crafted session_id (e.g. containing
+// "/", "\\", or ":") from being stored and later reflected into a dashboard <Link to=...>,
+// which could otherwise be used for an open-redirect/path-confusion attack against admins
+// viewing the Sessions page.
+const SESSION_ID_PATTERN = /^[A-Za-z0-9_-]{1,100}$/;
+
+function isSafePageUrl(value) {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 2048) return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
 
 function validateEventPayload(body) {
   if (!body || typeof body !== 'object') {
@@ -10,14 +25,14 @@ function validateEventPayload(body) {
 
   const { session_id, event_type, page_url, timestamp, metadata } = body;
 
-  if (!session_id || typeof session_id !== 'string' || session_id.length > 100) {
-    throw new ApiError(400, 'session_id is required and must be a string (max 100 chars)');
+  if (typeof session_id !== 'string' || !SESSION_ID_PATTERN.test(session_id)) {
+    throw new ApiError(400, 'session_id is required and must contain only letters, numbers, "-" or "_" (max 100 chars)');
   }
   if (!ALLOWED_EVENT_TYPES.includes(event_type)) {
     throw new ApiError(400, `event_type must be one of: ${ALLOWED_EVENT_TYPES.join(', ')}`);
   }
-  if (!page_url || typeof page_url !== 'string' || page_url.length > 2048) {
-    throw new ApiError(400, 'page_url is required and must be a string (max 2048 chars)');
+  if (!isSafePageUrl(page_url)) {
+    throw new ApiError(400, 'page_url is required and must be a valid absolute http(s) URL (max 2048 chars)');
   }
 
   let ts = timestamp ? new Date(timestamp) : new Date();
@@ -44,6 +59,14 @@ function validateEventPayload(body) {
   };
 }
 
+// Only ever accept a plain string out of req.query for values that end up inside a Mongo
+// filter or $regex. Without this, a crafted query string like ?page_url[$ne]=1 (parsed as
+// { page_url: { $ne: '1' } } under Express's default query parser) could be passed straight
+// into Mongoose and manipulate the query (NoSQL injection via query operators).
+function asString(value) {
+  return typeof value === 'string' ? value : undefined;
+}
+
 function parsePagination(query, defaultLimit = 25, maxLimit = 100) {
   let page = parseInt(query.page, 10);
   let limit = parseInt(query.limit, 10);
@@ -53,4 +76,4 @@ function parsePagination(query, defaultLimit = 25, maxLimit = 100) {
   return { page, limit, skip: (page - 1) * limit };
 }
 
-module.exports = { validateEventPayload, parsePagination, ALLOWED_EVENT_TYPES };
+module.exports = { validateEventPayload, parsePagination, asString, ALLOWED_EVENT_TYPES };

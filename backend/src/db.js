@@ -19,10 +19,19 @@ async function connectDB() {
         maxPoolSize: 10,
         serverSelectionTimeoutMS: 8000,
       })
-      .then((m) => m);
+      .then((m) => m)
+      .catch((err) => {
+        cached.promise = null;
+        throw err;
+      });
   }
 
-  cached.conn = await cached.promise;
+  try {
+    cached.conn = await cached.promise;
+  } catch (err) {
+    cached.promise = null;
+    throw err;
+  }
   return cached.conn;
 }
 

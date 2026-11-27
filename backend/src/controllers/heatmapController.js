@@ -1,10 +1,11 @@
 const Event = require('../models/Event');
 const { ApiError } = require('../middleware/errorHandler');
+const { asString } = require('../utils/validate');
 
 const MAX_POINTS = 5000;
 
 async function getHeatmap(req, res) {
-  const pageUrl = req.query.page_url;
+  const pageUrl = asString(req.query.page_url);
   if (!pageUrl) {
     throw new ApiError(400, 'page_url query parameter is required');
   }
