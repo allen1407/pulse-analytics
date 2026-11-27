@@ -1,10 +1,42 @@
-# Pulse Analytics
+<div align="center">
 
-**Understand every interaction. Improve every experience.**
+# ⚡ Pulse Analytics
+
+### Understand every interaction. Improve every experience.
+
+[![Live Dashboard](https://img.shields.io/badge/Live-Dashboard-6366F1?style=for-the-badge)](https://pulse-analytics-seven.vercel.app)
+[![Demo Store](https://img.shields.io/badge/Demo-ShopSphere-06B6D4?style=for-the-badge)](https://pulse-analytics-seven.vercel.app/demo/)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com)
+
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)](https://expressjs.com)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Tests](https://img.shields.io/badge/tests-16%20passing-10B981?logo=jest&logoColor=white)](#)
+
+</div>
 
 Pulse Analytics is a full-stack user behavior analytics platform: a lightweight JavaScript tracking SDK, a Node/Express/MongoDB API, and a React dashboard for exploring sessions, user journeys, and click heatmaps. Built for the CausalFunnel Full Stack Engineer hiring assignment.
 
 A demo e-commerce storefront ("ShopSphere") is included and already instrumented with the SDK, so the dashboard has real data to show the moment it's deployed.
+
+<table>
+<tr>
+<td align="center"><strong>🚀 Dashboard</strong><br/><a href="https://pulse-analytics-seven.vercel.app">pulse-analytics-seven.vercel.app</a></td>
+<td align="center"><strong>🛍️ Demo Store</strong><br/><a href="https://pulse-analytics-seven.vercel.app/demo/">/demo/</a></td>
+</tr>
+<tr>
+<td align="center"><strong>💚 API Health</strong><br/><a href="https://pulse-analytics-seven.vercel.app/api/health">/api/health</a></td>
+<td align="center"><strong>📦 Source</strong><br/><a href="https://github.com/allen1407/pulse-analytics">github.com/allen1407/pulse-analytics</a></td>
+</tr>
+</table>
+
+---
+
+### Contents
+
+[Features](#1-features) · [Tech Stack](#2-tech-stack) · [Architecture](#3-architecture) · [Folder Structure](#4-project-folder-structure) · [MongoDB Schema](#5-mongodb-schema) · [API Docs](#6-api-documentation) · [Local Install](#7-local-installation) · [Env Vars](#8-environment-variables) · [SDK Install](#9-installing-the-tracking-sdk-on-any-site) · [Demo Site](#10-running-the-demo-website) · [Dashboard](#11-running-the-dashboard) · [Deployment](#12-deployment-instructions) · [Security](#13-security) · [Trade-offs](#14-assumptions-and-trade-offs) · [Screenshots](#15-screenshots)
 
 ---
 
@@ -164,7 +196,7 @@ Click events additionally send `metadata.x`, `metadata.y`, `metadata.viewport_wi
 **Prerequisites:** Node.js 18+, a running MongoDB instance (local `mongod` or an Atlas connection string).
 
 ```bash
-git clone https://github.com/<your-username>/pulse-analytics.git
+git clone https://github.com/allen1407/pulse-analytics.git
 cd pulse-analytics
 
 # Install backend deps (root) and frontend deps
@@ -220,9 +252,25 @@ The demo store lives at `frontend/public/demo/` and is served automatically alon
 5. Vercel builds the dashboard via `@vercel/static-build` (from `frontend/`) and the API via `@vercel/node` (from `api/index.js`) in one project — see `vercel.json`. `tracker.js` and the `demo/` storefront are served as static files because the SDK build step copies them into `frontend/public/` before Vite builds.
 
 ### GitHub
-The source is pushed to a public GitHub repository (see link in the submission). CI is not configured for this assignment — tests are run locally/on demand via `npm test`.
+The source is pushed to [github.com/allen1407/pulse-analytics](https://github.com/allen1407/pulse-analytics). CI is not configured for this assignment — tests are run locally/on demand via `npm test`.
 
-## 13. Assumptions and Trade-offs
+## 13. Security
+
+A security pass was run over the full stack after initial deployment. Fixed:
+
+- **NoSQL query-operator injection**: `/api/events` and `/api/heatmap` accepted raw `req.query` values into Mongo filters; a payload like `?page_url[$ne]=null` bypassed the intended per-page filter. Fixed by setting Express's `simple` query parser (no bracket/object syntax) plus explicit string-type guards in every controller, with a regression test locking it in.
+- **`session_id`/`page_url` validation** tightened to a safe charset and real absolute `http(s)` URLs respectively, at ingestion time.
+- **Serverless DB-connection cache bug**: a failed Mongoose connection was cached forever across warm Vercel invocations instead of retrying — fixed in `backend/src/db.js`.
+- **Security headers**: `helmet` on the API; `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` on the dashboard/demo pages via `vercel.json` (attached per-route with `continue: true`, since a top-level `headers` key is silently ignored once legacy `routes` is present).
+- **Rate limiting correctness**: `trust proxy` set so limits key on the real visitor IP behind Vercel's edge, not the proxy itself.
+- Verified: no secrets in git history, `.env` never committed, no `dangerouslySetInnerHTML`/`innerHTML`/`eval` anywhere (React escapes all rendered data by default), `npm audit` clean on the backend.
+
+Deliberately **not** changed, as a product decision for this assignment:
+
+- **No authentication on the dashboard or API.** This is a public demo submitted for grading — evaluators need to open the live link without a login. There are no user accounts or private data to protect; all data is synthetic demo traffic. (A follow-up could add a shared-password gate on the dashboard only, leaving `/api/events` open for the tracker SDK, once grading is complete.)
+- **Open CORS (`*`) on the API**, since the tracking SDK must be embeddable on arbitrary third-party domains with no API-key concept in scope.
+
+## 14. Assumptions and Trade-offs
 
 - **Single tenant / single project.** The assignment describes one tracked site at a time, so there's no multi-project API-key scoping — every event lands in one `events` collection. The Settings page shows a static project name/ID for UX completeness, not a stored multi-tenant record.
 - **Open CORS on the API.** Because the tracking SDK must be embeddable on arbitrary third-party domains and there's no auth model in scope, the API allows all origins. A production version would scope this with a per-project write key.
@@ -231,15 +279,14 @@ The source is pushed to a public GitHub repository (see link in the submission).
 - **Heatmap point cap.** `/api/heatmap` returns at most the 5,000 most recent clicks per page for rendering performance; the response flags `truncated: true` when more exist.
 - **Aggregation over in-memory processing.** All session/page/overview analytics use MongoDB aggregation pipelines (`$group`, `$facet`, `$addToSet`) so the API never loads a full event collection into application memory, even as data grows.
 
-## 14. Screenshots
+## 15. Screenshots
 
 _Add screenshots of the Overview, Sessions, Session Journey, Heatmaps, and Settings pages here once the deployed dashboard has data (open the demo store for a minute first, then refresh the dashboard)._
 
 ---
 
-## Live Links
+<div align="center">
 
-- **Dashboard:** _filled in after deployment_
-- **Demo store:** `<dashboard-url>/demo/`
-- **API health check:** `<dashboard-url>/api/health`
-- **GitHub repository:** _filled in after push_
+Built for the CausalFunnel Full Stack Engineer assignment · [Live Dashboard](https://pulse-analytics-seven.vercel.app) · [Demo Store](https://pulse-analytics-seven.vercel.app/demo/) · [Source](https://github.com/allen1407/pulse-analytics)
+
+</div>
